@@ -1,0 +1,73 @@
+{
+    "name": "sproutient/zypento-wishlist-for-woocommerce",
+    "description": "Integration for AgileCRM with CF7 and Ninja forms",
+    "type": "project",
+    "license": "gpl",
+    "authors": [
+        {
+            "name": "Zypento",
+            "email": "hello@zypento.com"
+        }
+    ],
+    "require-dev": {
+        "grinderspro/directory-manipulator": "^1.0",
+        "nelexa/zip": "^4.0.2",
+        "squizlabs/php_codesniffer": "3.*",
+        "wp-coding-standards/wpcs": "^2.3"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@generate-auto-load",
+            "npm install",
+            "@create-production",
+            "@wpcs"
+        ],
+        "post-update-cmd": [
+            "@generate-auto-load",
+            "npm install",
+            "@wpcs"
+        ],
+        "update-git": [
+            "Stackient\\Create_Production::update_github"
+        ],
+        "create-production": [
+            "Stackient\\Create_Production::delete_directory",
+            "@generate-auto-load",
+            "@create-scripts",
+            "Stackient\\Create_Production::create_directory",
+            "Stackient\\Create_Production::create_zip",
+            "Stackient\\Create_Production::extract_zip",
+            "Stackient\\Create_Production::edit_composer_config",
+            "@composer install -d ../zypento-wishlist-for-woocommerce --no-dev",
+            "Stackient\\Create_Production::delete_composer_config",
+            "Stackient\\Create_Production::create_zip_again",
+            "Stackient\\Create_Production::update_github",
+            "Stackient\\Create_Production::update_wp_dist",
+            "Stackient\\Create_Production::update_github_again"
+        ],
+        "create-scripts": [
+            "npm run admin-css",
+            "npm run admin-js",
+            "npm run blockeditor-css",
+            "npm run blockeditor-js",            
+            "npm run block-css",
+            "npm run blocks-js",
+            "npm run public-css",
+            "npm run public-js"
+        ],
+        "wpcs": [
+            "\"vendor/bin/phpcs\" --config-set installed_paths vendor/wp-coding-standards/wpcs"
+        ],
+        "gophpcbf": [
+            "\"vendor/bin/phpcbf\" --standard=WordPress-Core --runtime-set ignore_warnings_on_exit 1 --runtime-set ignore_errors_on_exit 1 "
+        ],
+        "generate-auto-load": [
+            "@composer dump-autoload"
+        ]
+
+
+    } ,
+    "autoload": {
+        "classmap": [""]
+    }          
+}
